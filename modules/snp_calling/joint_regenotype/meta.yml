@@ -1,0 +1,12 @@
+name: snp_calling/joint_regenotype
+version: 1.0.0
+description: A brief description of the snp_calling/joint_regenotype module
+license: Apache-2.0
+input:
+  - name: greeting
+    type: string
+    description: A greeting string
+output:
+  - name: stdout
+    type: string
+    description: The greeting message

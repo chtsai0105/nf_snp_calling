@@ -1,0 +1,90 @@
+---
+name: "nf-core/bcftools/concat"
+description: "Concatenate VCF files"
+keywords:
+- "variant calling"
+- "concat"
+- "bcftools"
+- "VCF"
+tools:
+- concat:
+    description: "Concatenate VCF files.\n"
+    homepage: "http://samtools.github.io/bcftools/bcftools.html"
+    documentation: "http://www.htslib.org/doc/bcftools.html"
+    doi: "10.1093/bioinformatics/btp352"
+    licence:
+    - "MIT"
+    identifier: "biotools:bcftools"
+input:
+- - meta:
+      type: "map"
+      description: "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false\
+        \ ]\n"
+  - vcfs:
+      type: "list"
+      description: "List containing 2 or more vcf files\ne.g. [ 'file1.vcf', 'file2.vcf'\
+        \ ]\n"
+  - tbi:
+      type: "list"
+      description: "List containing 2 or more index files (optional)\ne.g. [ 'file1.tbi',\
+        \ 'file2.tbi' ]\n"
+output:
+  vcf:
+  - - meta:
+        type: "map"
+        description: "Groovy Map containing sample information\ne.g. [ id:'test',\
+          \ single_end:false ]\n"
+    - ${prefix}.${extension}:
+        type: "map"
+        description: "Groovy Map containing sample information\ne.g. [ id:'test',\
+          \ single_end:false ]\n"
+        pattern: "*.{vcf,vcf.gz,bcf,bcf.gz}"
+  tbi:
+  - - meta:
+        type: "map"
+        description: "Groovy Map containing sample information\ne.g. [ id:'test',\
+          \ single_end:false ]\n"
+    - ${prefix}.${extension}.tbi:
+        type: "map"
+        description: "Groovy Map containing sample information\ne.g. [ id:'test',\
+          \ single_end:false ]\n"
+        pattern: "*.tbi"
+  csi:
+  - - meta:
+        type: "map"
+        description: "Groovy Map containing sample information\ne.g. [ id:'test',\
+          \ single_end:false ]\n"
+    - ${prefix}.${extension}.csi:
+        type: "map"
+        description: "Groovy Map containing sample information\ne.g. [ id:'test',\
+          \ single_end:false ]\n"
+        pattern: "*.csi"
+  versions_bcftools:
+  - - ${task.process}:
+        type: "string"
+        description: "The process the versions were collected from"
+    - bcftools:
+        type: "string"
+        description: "The tool name"
+    - bcftools --version | sed '1!d; s/^.*bcftools //':
+        type: "string"
+        description: "The command used to generate the version of the tool"
+topics:
+  versions:
+  - - ${task.process}:
+        type: "string"
+        description: "The process the versions were collected from"
+    - bcftools:
+        type: "string"
+        description: "The tool name"
+    - bcftools --version | sed '1!d; s/^.*bcftools //':
+        type: "string"
+        description: "The command used to generate the version of the tool"
+authors:
+- "@abhi18av"
+- "@nvnieuwk"
+maintainers:
+- "@abhi18av"
+- "@nvnieuwk"
+version: "0.0.0-6c4ed3a"
+license: "MIT License"

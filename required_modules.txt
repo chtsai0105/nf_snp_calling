@@ -1,0 +1,12 @@
+nf-core/fastp
+nf-core/bwamem2/index
+nf-core/bwamem2/mem
+nf-core/samtools/faidx
+nf-core/samtools/fixmate
+nf-core/samtools/sort
+nf-core/samtools/markdup
+nf-core/bcftools/mpileup
+nf-core/bcftools/merge
+nf-core/bcftools/view
+nf-core/bcftools/concat
+nf-core/bcftools/stats
